@@ -99,13 +99,12 @@ class _RecipeShellState extends State<RecipeShell> {
       applicationVersion: '1.0',
       children: [
         const CircleAvatar(
-          radius: 42,
-          backgroundImage: AssetImage('assets/profile_photo.png'),
+          radius: 80,
+          backgroundImage: AssetImage('assets/profile_photo.jpeg'),
         ),
         const SizedBox(height: 12),
         const Text('Student name: [Dangaura Tharu Chitra]'),
         const Text('Student ID: [2024891149]'),
-        const Text('Replace the placeholder photo before submitting.'),
       ],
     );
   }
