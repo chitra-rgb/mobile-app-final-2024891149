@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../screens/meal_detail_screen.dart';
 import 'load_state.dart';
