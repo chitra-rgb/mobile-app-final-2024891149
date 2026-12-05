@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
+import 'screens/search_screen.dart';
+import 'screens/favorites_screen.dart';
+import 'services/favorites_storage.dart';
+
+void main() => runApp(const RecipeExplorerApp());
+
+class RecipeExplorerApp extends StatefulWidget {
+  const RecipeExplorerApp({super.key});
+
+  @override
+  State<RecipeExplorerApp> createState() => _RecipeExplorerAppState();
+}
+
+class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
+  final FavoritesStorage storage = FavoritesStorage();
+  Set<String> favoriteIds = {};
+  bool favoritesLoaded = false;
+  String? favoriteError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFavorites();
+  }
+
+  Future<void> _loadFavorites() async {
+    try {
+      final ids = await storage.loadIds();
+      if (mounted) setState(() { favoriteIds = ids; favoritesLoaded = true; favoriteError = null; });
+    } catch (_) {
+      if (mounted) setState(() { favoritesLoaded = true; favoriteError = 'Could not load saved favorites.'; });
+    }
+  }
+
+  Future<bool> toggleFavorite(String mealId) async {
+    final updated = Set<String>.from(favoriteIds);
+    if (!updated.add(mealId)) updated.remove(mealId);
+    try {
+      await storage.saveIds(updated);
+      if (mounted) setState(() { favoriteIds = updated; favoriteError = null; });
+      return true;
+    } catch (_) {
+      if (mounted) setState(() => favoriteError = 'Could not save favorites. Please retry.');
+      return false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Tasty Trails',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFB65B3A)),
+        scaffoldBackgroundColor: const Color(0xFFFFFAF6),
+        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFFFFAF6), centerTitle: true),
+      ),
+      home: RecipeShell(
+        favoriteIds: favoriteIds,
+        favoritesLoaded: favoritesLoaded,
+        favoriteError: favoriteError,
+        onRetryFavorites: _loadFavorites,
+        onToggleFavorite: toggleFavorite,
+      ),
+    );
+  }
+}
+
+class RecipeShell extends StatefulWidget {
+  final Set<String> favoriteIds;
+  final bool favoritesLoaded;
+  final String? favoriteError;
+  final Future<bool> Function(String) onToggleFavorite;
+  final VoidCallback onRetryFavorites;
+
+  const RecipeShell({
+    super.key,
+    required this.favoriteIds,
+    required this.favoritesLoaded,
+    required this.favoriteError,
+    required this.onToggleFavorite,
+    required this.onRetryFavorites,
+  });
+
+  @override
+  State<RecipeShell> createState() => _RecipeShellState();
+}
+
+class _RecipeShellState extends State<RecipeShell> {
+  int currentTab = 0;
+
+  void _showAbout() {
+    showAboutDialog(
+      context: context,
+      applicationName: 'Tasty Trails',
+      applicationVersion: '1.0',
+      children: [
+        const CircleAvatar(
+          radius: 42,
+          backgroundImage: AssetImage('assets/profile_photo.png'),
+        ),
+        const SizedBox(height: 12),
+        const Text('Student name: [Dangaura Tharu Chitra]'),
+        const Text('Student ID: [2024891149]'),
+        const Text('Replace the placeholder photo before submitting.'),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      HomeScreen(favoriteIds: widget.favoriteIds, onToggleFavorite: widget.onToggleFavorite),
+      SearchScreen(favoriteIds: widget.favoriteIds, onToggleFavorite: widget.onToggleFavorite),
+      FavoritesScreen(
+        favoriteIds: widget.favoriteIds,
+        favoritesLoaded: widget.favoritesLoaded,
+        favoriteError: widget.favoriteError,
+        onRetryFavorites: widget.onRetryFavorites,
+        onToggleFavorite: widget.onToggleFavorite,
+      ),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Tasty Trails', style: TextStyle(fontWeight: FontWeight.bold)),
+        actions: [IconButton(onPressed: _showAbout, icon: const Icon(Icons.info_outline), tooltip: 'About')],
+      ),
+      body: IndexedStack(index: currentTab, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentTab,
+        onDestinationSelected: (index) => setState(() => currentTab = index),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.grid_view_outlined), selectedIcon: Icon(Icons.grid_view), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: 'Favorites'),
+        ],
+      ),
+    );
+  }
+}
