@@ -47,13 +47,18 @@ include the INTERNET permission in `AndroidManifest.xml`.
 
 ## Screenshots — required before submission
 
-After you run the app on your emulator, capture at least three actual screenshots
-and save as `screenshots/home.png`, `screenshots/detail.png`,
-`screenshots/favorites.png`. Add them here:
 
-- Home screen: `screenshots/home.png`
-- Detail screen: `screenshots/detail.png`
-- Favorites screen: `screenshots/favorites.png`
+## App Screenshots
+
+### 1. Home Screen
+![Home Screen](screenshots/home.png)
+
+### 2. Recipe Details
+![Recipe Details](screenshots/detail.png)
+
+### 3. Favorites Screen
+![Favorites Screen](screenshots/favorites.png)
+
 
 ## Optional extensions
 
