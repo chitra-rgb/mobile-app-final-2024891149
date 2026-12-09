@@ -1,4 +1,4 @@
-# Tasty Trails — Recipe Explorer App
+# Recipe Explorer App
 
 Flutter final project for Mobile App Design, Semester 2026-2.
 
