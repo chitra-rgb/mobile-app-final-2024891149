@@ -50,7 +50,7 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Tasty Trails',
+      title: 'Recipie Explorer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -124,7 +124,7 @@ class _RecipeShellState extends State<RecipeShell> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tasty Trails', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Recipie Explorer', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [IconButton(onPressed: _showAbout, icon: const Icon(Icons.info_outline), tooltip: 'About')],
       ),
       body: IndexedStack(index: currentTab, children: pages),
