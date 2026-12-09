@@ -95,7 +95,7 @@ class _RecipeShellState extends State<RecipeShell> {
   void _showAbout() {
     showAboutDialog(
       context: context,
-      applicationName: 'Tasty Trails',
+      applicationName: 'Recipie Explorer',
       applicationVersion: '1.0',
       children: [
         const CircleAvatar(
