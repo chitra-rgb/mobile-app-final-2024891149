@@ -1,6 +1,6 @@
 {
-    "name": "recipe_explorer",
-    "short_name": "recipe_explorer",
+    "name": "Chitra's Kitchen",
+    "short_name": "Chitra's Kitchen",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

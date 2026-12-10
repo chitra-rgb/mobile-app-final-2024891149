@@ -37,6 +37,7 @@ The application retrieves recipe information from TheMealDB API and uses shared_
 - Light and Dark Mode switching using a theme toggle button.
 - Filter meals by country or cuisine using a dropdown menu.
 - Display a friendly message when no recipes are available for the selected cuisine.
+- YouTube recipe videos using url_launcher.
 
 ## Technologies Used
 
