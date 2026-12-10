@@ -34,6 +34,7 @@ The application retrieves recipe information from TheMealDB API and uses shared_
 
 - Pull-to-refresh on the Home, Meal List and Favorites screens.
 - Random Meal button for discovering random recipes.
+- Light and Dark Mode switching using a theme toggle button.
 
 ## Technologies Used
 
