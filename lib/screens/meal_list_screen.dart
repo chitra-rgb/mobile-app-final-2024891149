@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
 import '../widgets/load_state.dart';
-import 'meal_detail_screen.dart';
+import '../widgets/meal_card.dart';
 
 class MealListScreen extends StatefulWidget {
   final String category;
@@ -19,7 +19,8 @@ class MealListScreen extends StatefulWidget {
   });
 
   @override
-  State<MealListScreen> createState() => _MealListScreenState();
+  State<MealListScreen> createState() =>
+      _MealListScreenState();
 }
 
 class _MealListScreenState extends State<MealListScreen> {
@@ -42,9 +43,8 @@ class _MealListScreenState extends State<MealListScreen> {
     });
 
     try {
-      final result = await api.fetchMealsByCategory(
-        widget.category,
-      );
+      final result =
+          await api.fetchMealsByCategory(widget.category);
 
       if (mounted) {
         setState(() {
@@ -67,23 +67,11 @@ class _MealListScreenState extends State<MealListScreen> {
     }
   }
 
-  void openMeal(Meal meal) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => MealDetailScreen(
-          mealId: meal.id,
-          favoriteIds: widget.favoriteIds,
-          onToggleFavorite: widget.onToggleFavorite,
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFAF7),
+      backgroundColor:
+          const Color.fromARGB(255, 202, 157, 121),
 
       appBar: AppBar(
         title: Text(
@@ -115,106 +103,17 @@ class _MealListScreenState extends State<MealListScreen> {
                           constraints: const BoxConstraints(
                             maxWidth: 1050,
                           ),
-                          child: GridView.builder(
+                          child: ListView.builder(
+                            physics:
+                                const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.all(12),
-
-                            gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 12,
-                              crossAxisSpacing: 12,
-                              mainAxisExtent: 185,
-                            ),
-
                             itemCount: meals.length,
-
                             itemBuilder: (context, index) {
-                              final meal = meals[index];
-
-                              return Card(
-                                elevation: 2,
-                                margin: EdgeInsets.zero,
-                                color: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(16),
-                                ),
-                                clipBehavior: Clip.antiAlias,
-
-                                child: InkWell(
-                                  onTap: () => openMeal(meal),
-
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      // Smaller food picture
-                                      SizedBox(
-                                        height: 108,
-                                        child: RecipeImage(
-                                          url: meal.imageUrl,
-                                          width: double.infinity,
-                                          height: 108,
-                                        ),
-                                      ),
-
-                                      // Recipe name
-                                      Expanded(
-                                        child: Padding(
-                                          padding:
-                                              const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 8,
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                            children: [
-                                              Text(
-                                                meal.name,
-                                                maxLines: 2,
-                                                overflow:
-                                                    TextOverflow.ellipsis,
-                                                style: const TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight:
-                                                      FontWeight.bold,
-                                                  color:
-                                                      Color(0xFF382B27),
-                                                ),
-                                              ),
-
-                                              const Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    'View Recipe',
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      color:
-                                                          Color(0xFFB65B3A),
-                                                    ),
-                                                  ),
-                                                  SizedBox(width: 4),
-                                                  Icon(
-                                                    Icons.arrow_forward,
-                                                    size: 15,
-                                                    color:
-                                                        Color(0xFFB65B3A),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                              return MealCard(
+                                meal: meals[index],
+                                favoriteIds: widget.favoriteIds,
+                                onToggleFavorite:
+                                    widget.onToggleFavorite,
                               );
                             },
                           ),
