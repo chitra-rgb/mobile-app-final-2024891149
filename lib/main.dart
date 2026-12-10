@@ -89,7 +89,7 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Recipe Explorer',
+      title: "Chitra's Kitchen",
       debugShowCheckedModeBanner: false,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       darkTheme: ThemeData(
@@ -202,7 +202,7 @@ class _RecipeShellState extends State<RecipeShell> {
   void _showAbout() {
     showAboutDialog(
       context: context,
-      applicationName: 'Recipe Explorer',
+      applicationName: "Chitra's Kitchen",
       applicationVersion: '1.0',
       children: [
         const CircleAvatar(
@@ -235,7 +235,7 @@ class _RecipeShellState extends State<RecipeShell> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Recipe Explorer',
+        title: const Text("Chitra's Kitchen",
             style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(

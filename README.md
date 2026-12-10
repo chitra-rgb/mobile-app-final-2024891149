@@ -4,7 +4,7 @@
 
 - **Student Name:** Dangaura Tharu Chitra
 - **Student ID:** 2024891149
-- **App Name:** Recipe Explorer
+- **App Name:** Chitra's Kitchen
 - **Course:** Mobile App Design (Flutter)
 - **Semester:** 2026-2
 - **Flutter Version:** Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
@@ -12,7 +12,7 @@
 
 ## Project Description
 
-Recipe Explorer is a Flutter mobile application that allows users to explore different meal categories, search for recipes, view cooking instructions and save their favorite meals.
+Chitra's Kitchen is a Flutter mobile application that allows users to explore different meal categories, search for recipes, view cooking instructions and save their favorite meals.
 
 The application retrieves recipe information from TheMealDB API and uses shared_preferences to store favorite meal IDs locally.
 

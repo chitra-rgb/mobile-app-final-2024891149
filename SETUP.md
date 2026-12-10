@@ -1,4 +1,4 @@
-# Recipe Explorer - Setup Guide
+# Chitra's Kitchen - Setup Guide
 
 ## Requirements
 
