@@ -1,79 +1,94 @@
-# Recipe Explorer App
+# Recipe Explorer
 
-Flutter final project for Mobile App Design, Semester 2026-2.
+## Student Information
 
-**Student name:** [Dangaura Tharu Chitra]  
-**Student ID:** [2024891149]  
-**Flutter version:** [PASTE FIRST LINE OF `flutter --version`]
+- **Student Name:** Dangaura Tharu Chitra
+- **Student ID:** 2024891149
+- **App Name:** Recipe Explorer
+- **Course:** Mobile App Design (Flutter)
+- **Semester:** 2026-2
+- **Flutter Version:** Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
+- **Dart Version:** 3.14.0
 
-## Features
+## Project Description
 
-- Home: category image grid from TheMealDB
-- Meal list: recipes for the selected category
-- Meal details: name, image, category, area, ingredients and instructions
-- Search: recipe search, including no-results message
-- Favorites: heart to save/remove meals; IDs persist via shared_preferences
-- Bottom navigation: Home, Search, Favorites
-- Loading spinner, readable errors and Retry button; image fallback
-- About dialog with name, student ID and photo placeholder (replace before submitting)
+Recipe Explorer is a Flutter mobile application that allows users to explore different meal categories, search for recipes, view cooking instructions and save their favorite meals.
 
-## API
+The application retrieves recipe information from TheMealDB API and uses shared_preferences to store favorite meal IDs locally.
 
-Uses TheMealDB's educational test key `1` with the `http` package:
-`categories.php`, `filter.php?c=...`, `lookup.php?i=...`, `search.php?s=...`.
-No signup or API secret is needed.
+## Main Features
 
-## Run the app
+- Browse meal categories in a grid.
+- View meals by category in a vertical list.
+- View meal images, ingredients, measurements and cooking instructions.
+- Search for meals by name.
+- Add and remove favorite meals.
+- Save favorites after restarting the application.
+- Navigate between Home, Search and Favorites.
+- Display loading indicators and error messages with Retry buttons.
+- About dialog with student name, ID and profile photo.
+- Custom application theme.
 
-**First-time project assembly:** See [SETUP.md](SETUP.md); platform scaffolding must be generated once before submitting.
-Once the full project is committed, a new clone runs with:
+## Optional Extensions
 
-```bash
-flutter pub get
-flutter run
-```
+- Pull-to-refresh on the Home, Meal List and Favorites screens.
 
-Test on an Android/iOS emulator with internet. For release Android builds,
-include the INTERNET permission in `AndroidManifest.xml`.
+## Technologies Used
 
-## Code organization
+- Flutter
+- Dart
+- material_ui
+- HTTP package
+- shared_preferences
+- TheMealDB REST API
 
-- `lib/models`: typed Category and Meal models, plus fromJson parsing
-- `lib/services/meal_api.dart`: all HTTP requests and responses
-- `lib/services/favorites_storage.dart`: persistent favorite IDs
-- `lib/screens`: category grid, filtered list, detail, search, favorites
-- `lib/widgets`: shared cards, image fallback, loading/error messages
-- `lib/main.dart`: app theme, three-tab shell, shared favorite state, About dialog
+## How to Run the Application
 
-## Screenshots — required before submission
+1. Install Flutter and Android Studio.
+2. Clone the GitHub repository.
+3. Open the project folder in VS Code or Android Studio.
+4. Run `flutter pub get`.
+5. Start an Android emulator.
+6. Run `flutter run`.
 
+An internet connection is required to retrieve meal information.
 
-## App Screenshots
+## Screenshots
 
-### 1. Home Screen
+### Home Screen
+
 ![Home Screen](screenshots/home.png)
 
-### 2. Recipe Details
-![Recipe Details](screenshots/detail.png)
+### Meal Detail Screen
 
-### 3. Favorites Screen
+![Meal Detail Screen](screenshots/detail.png)
+
+### Favorites Screen
+
 ![Favorites Screen](screenshots/favorites.png)
 
+## Project Structure
 
-## Optional extensions
+- `lib/models/` — Category and Meal models.
+- `lib/services/` — API requests and favorites storage.
+- `lib/screens/` — Application screens.
+- `lib/widgets/` — Reusable widgets.
+- `lib/main.dart` — Application theme, navigation and state management.
+- `assets/` — Student profile photo.
+- `screenshots/` — Application screenshots.
+- `test/` — Unit tests.
 
-- Pull-to-refresh on categories, category lists and favorites.
+## API Endpoints
 
-## Testing checklist
+Base URL: https://www.themealdb.com/api/json/v1/1
 
-1. Verify categories and images load.
-2. Select a category, select a meal, check ingredient measures.
-3. Search `chicken`, then search nonsense text for no results.
-4. Save a recipe, restart the app, and open Favorites to verify persistence.
-5. Remove that recipe from Favorites via the detail screen.
-6. Turn off emulator internet and check Retry behavior on load/search.
-7. Check the About dialog displays your real details and photo.
-8. Clone the GitHub repository into a different folder and run it.
+- `/categories.php` — Retrieve meal categories.
+- `/filter.php?c=category` — Retrieve meals by category.
+- `/lookup.php?i=mealId` — Retrieve full recipe details.
+- `/search.php?s=mealName` — Search meals by name.
 
-**Deadline:** 12 December 2026. Make at least 10 meaningful commits as you
-work through and customise the project. Do not fabricate commit history.
+## Testing
+
+Run `flutter analyze` to check the source code.
+
+Run `flutter test` to execute unit tests.
