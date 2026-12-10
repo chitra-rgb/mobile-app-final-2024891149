@@ -48,4 +48,16 @@ class MealApi {
     if (meals.isEmpty) throw Exception('Recipe not found.');
     return meals.first;
   }
+
+Future<Meal> fetchRandomMeal() async {
+  final data = await _get('random.php');
+  final meals = _parseMeals(data['meals']);
+
+  if (meals.isEmpty) {
+    throw Exception('No random recipe found.');
+  }
+
+  return meals.first;
+}
+
 }

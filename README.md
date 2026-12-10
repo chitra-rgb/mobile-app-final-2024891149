@@ -29,9 +29,11 @@ The application retrieves recipe information from TheMealDB API and uses shared_
 - About dialog with student name, ID and profile photo.
 - Custom application theme.
 
+
 ## Optional Extensions
 
 - Pull-to-refresh on the Home, Meal List and Favorites screens.
+- Random Meal button for discovering random recipes.
 
 ## Technologies Used
 
@@ -86,6 +88,7 @@ Base URL: https://www.themealdb.com/api/json/v1/1
 - `/filter.php?c=category` — Retrieve meals by category.
 - `/lookup.php?i=mealId` — Retrieve full recipe details.
 - `/search.php?s=mealName` — Search meals by name.
+- `/random.php` — Retrieve a random recipe.
 
 ## Testing
 

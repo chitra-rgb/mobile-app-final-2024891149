@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-
+import 'services/meal_api.dart';
+import 'screens/meal_detail_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/favorites_screen.dart';
@@ -113,6 +114,55 @@ class RecipeShell extends StatefulWidget {
 class _RecipeShellState extends State<RecipeShell> {
   int currentTab = 0;
 
+
+final MealApi api = MealApi();
+bool randomLoading = false;
+
+Future<void> _openRandomMeal() async {
+  if (randomLoading) return;
+
+  setState(() {
+    randomLoading = true;
+  });
+
+  try {
+    final meal = await api.fetchRandomMeal();
+
+    if (!mounted) return;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MealDetailScreen(
+          mealId: meal.id,
+          favoriteIds: widget.favoriteIds,
+          onToggleFavorite: widget.onToggleFavorite,
+        ),
+      ),
+    );
+  } catch (_) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text(
+          'Could not load a random recipe.',
+        ),
+        action: SnackBarAction(
+          label: 'Retry',
+          onPressed: _openRandomMeal,
+        ),
+      ),
+    );
+  } finally {
+    if (mounted) {
+      setState(() {
+        randomLoading = false;
+      });
+    }
+  }
+}
+
+
   void _showAbout() {
     showAboutDialog(
       context: context,
@@ -146,7 +196,28 @@ class _RecipeShellState extends State<RecipeShell> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Recipe Explorer', style: TextStyle(fontWeight: FontWeight.bold)),
-        actions: [IconButton(onPressed: _showAbout, icon: const Icon(Icons.info_outline), tooltip: 'About')],
+        
+actions: [
+  IconButton(
+    onPressed: randomLoading ? null : _openRandomMeal,
+    tooltip: 'Random Meal',
+    icon: randomLoading
+        ? const SizedBox(
+            width: 22,
+            height: 22,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+            ),
+          )
+        : const Icon(Icons.shuffle),
+  ),
+  IconButton(
+    onPressed: _showAbout,
+    icon: const Icon(Icons.info_outline),
+    tooltip: 'About',
+  ),
+],
+
       ),
       body: IndexedStack(index: currentTab, children: pages),
       bottomNavigationBar: NavigationBar(
