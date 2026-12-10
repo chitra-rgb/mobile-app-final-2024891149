@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/favorites_screen.dart';
@@ -50,13 +52,13 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Recipie Explorer',
+      title: 'Recipe Explorer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFB65B3A)),
-        scaffoldBackgroundColor: const Color(0xFFFFFAF6),
-        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFFFFAF6), centerTitle: true),
+        scaffoldBackgroundColor: const Color.fromARGB(255, 202, 157, 121),
+        appBarTheme: const AppBarTheme(backgroundColor: Color.fromARGB(255, 154, 129, 224), centerTitle: true),
       ),
       home: RecipeShell(
         favoriteIds: favoriteIds,
@@ -95,7 +97,7 @@ class _RecipeShellState extends State<RecipeShell> {
   void _showAbout() {
     showAboutDialog(
       context: context,
-      applicationName: 'Recipie Explorer',
+      applicationName: 'Recipe Explorer',
       applicationVersion: '1.0',
       children: [
         const CircleAvatar(
@@ -124,7 +126,7 @@ class _RecipeShellState extends State<RecipeShell> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Recipie Explorer', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Recipe Explorer', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [IconButton(onPressed: _showAbout, icon: const Icon(Icons.info_outline), tooltip: 'About')],
       ),
       body: IndexedStack(index: currentTab, children: pages),
