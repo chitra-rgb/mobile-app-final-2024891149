@@ -6,6 +6,7 @@ class Meal {
   final String area;
   final String instructions;
   final List<String> ingredients;
+  final String youtubeUrl;
 
   const Meal({
     required this.id,
@@ -15,17 +16,24 @@ class Meal {
     required this.area,
     required this.instructions,
     required this.ingredients,
+    this.youtubeUrl = '',
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
     final ingredients = <String>[];
+
     for (var i = 1; i <= 20; i++) {
       final name = (json['strIngredient$i'] ?? '').toString().trim();
+
       final measure = (json['strMeasure$i'] ?? '').toString().trim();
+
       if (name.isNotEmpty) {
-        ingredients.add([measure, name].where((part) => part.isNotEmpty).join(' '));
+        ingredients.add(
+          [measure, name].where((part) => part.isNotEmpty).join(' '),
+        );
       }
     }
+
     return Meal(
       id: (json['idMeal'] ?? '').toString(),
       name: (json['strMeal'] ?? '').toString(),
@@ -34,9 +42,7 @@ class Meal {
       area: (json['strArea'] ?? '').toString(),
       instructions: (json['strInstructions'] ?? '').toString(),
       ingredients: ingredients,
+      youtubeUrl: (json['strYoutube'] ?? '').toString().trim(),
     );
   }
-
-  // The filter endpoint only returns id, name and thumbnail. Those fields
-  // are enough to display a card; the detail screen fetches the whole meal.
 }
