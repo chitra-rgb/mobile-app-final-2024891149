@@ -36,18 +36,37 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
     }
   }
 
-  Future<bool> toggleFavorite(String mealId) async {
-    final updated = Set<String>.from(favoriteIds);
-    if (!updated.add(mealId)) updated.remove(mealId);
-    try {
-      await storage.saveIds(updated);
-      if (mounted) setState(() { favoriteIds = updated; favoriteError = null; });
-      return true;
-    } catch (_) {
-      if (mounted) setState(() => favoriteError = 'Could not save favorites. Please retry.');
-      return false;
+  
+Future<bool> toggleFavorite(String mealId) async {
+  try {
+    final updated = await storage.loadIds();
+
+    if (!updated.add(mealId)) {
+      updated.remove(mealId);
     }
+
+    await storage.saveIds(updated);
+
+    if (mounted) {
+      setState(() {
+        favoriteIds = updated;
+        favoriteError = null;
+      });
+    }
+
+    return true;
+  } catch (_) {
+    if (mounted) {
+      setState(() {
+        favoriteError =
+            'Could not save favorites. Please retry.';
+      });
+    }
+
+    return false;
   }
+}
+
 
   @override
   Widget build(BuildContext context) {

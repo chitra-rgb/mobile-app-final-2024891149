@@ -1,8 +1,8 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../services/favorites_storage.dart';
 import '../widgets/load_state.dart';
 
 class MealDetailScreen extends StatefulWidget {
@@ -23,6 +23,7 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   final MealApi api = MealApi();
+  final FavoritesStorage storage = FavoritesStorage();
 
   Meal? meal;
   bool loading = true;
@@ -31,50 +32,43 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   bool localFavorite = false;
 
   @override
-  void initState() {
-    super.initState();
-    localFavorite = widget.favoriteIds.contains(widget.mealId);
-    load();
-  }
+void initState() {
+  super.initState();
+  load();
+}
 
-  @override
-  void didUpdateWidget(covariant MealDetailScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  
+Future<void> load() async {
+  setState(() {
+    loading = true;
+    error = null;
+  });
 
-    if (oldWidget.favoriteIds != widget.favoriteIds ||
-        oldWidget.mealId != widget.mealId) {
-      localFavorite = widget.favoriteIds.contains(widget.mealId);
-    }
-  }
+  try {
+    final result = await api.fetchMealById(widget.mealId);
+    final savedIds = await storage.loadIds();
 
-  Future<void> load() async {
+    if (!mounted) return;
+
     setState(() {
-      loading = true;
-      error = null;
+      meal = result;
+      localFavorite = savedIds.contains(widget.mealId);
     });
+  } catch (_) {
+    if (!mounted) return;
 
-    try {
-      final result = await api.fetchMealById(widget.mealId);
-
-      if (!mounted) return;
-
+    setState(() {
+      error = 'Could not load this recipe. Please retry.';
+    });
+  } finally {
+    if (mounted) {
       setState(() {
-        meal = result;
+        loading = false;
       });
-    } catch (_) {
-      if (!mounted) return;
-
-      setState(() {
-        error = 'Could not load this recipe. Please retry.';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          loading = false;
-        });
-      }
     }
   }
+}
+
 
   Future<void> toggle() async {
     if (saving) return;
@@ -121,7 +115,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFAF6),
+      backgroundColor: const Color.fromARGB(255, 202, 157, 121),
 
       appBar: AppBar(
         title: const Text(
